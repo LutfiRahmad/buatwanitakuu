@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Sepulang Kerja | Sebuah Ode untuk Diri yang Lelah</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fff0f5 0%, #ffe4ec 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #6b2e4a;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Animasi bunga jatuh & love floating */
+    @keyframes floatLove {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+    @keyframes fallFlower {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(200deg); opacity: 0; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes textGlow {
+      0% { text-shadow: 0 0 2px #ff99cc, 0 0 5px #ff6699; }
+      100% { text-shadow: 0 0 8px #ffb3d9, 0 0 12px #ff3388; }
+    }
+    @keyframes gentleSway {
+      0% { transform: rotate(-1deg); }
+      100% { transform: rotate(1deg); }
+    }
+
+    .floating-love, .floating-flower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.8rem;
+      animation-duration: 8s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .floating-love { animation-name: floatLove; }
+    .floating-flower { animation-name: fallFlower; }
+
+    /* Container utama */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Header Romantis */
+    .hero {
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: rgba(255, 245, 250, 0.7);
+      backdrop-filter: blur(3px);
+      border-radius: 60px 60px 40px 40px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 28px rgba(255, 105, 180, 0.2);
+      border: 1px solid rgba(255, 200, 220, 0.8);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #d43f7a;
+      letter-spacing: 1px;
+      animation: textGlow 1.5s ease-in-out infinite alternate;
+    }
+    .hero h1 i {
+      margin: 0 8px;
+      color: #ff4d85;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-top: 12px;
+      font-weight: 500;
+      background: linear-gradient(135deg, #ffb6c1, #ff85a1);
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 50px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    /* Style tulisan puisi panjang */
+    .story-card {
+      background: rgba(255, 250, 252, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 30px 28px;
+      margin-bottom: 55px;
+      box-shadow: 0 20px 40px rgba(248, 143, 182, 0.25);
+      border: 1px solid rgba(255, 214, 229, 0.9);
+      transition: transform 0.3s;
+      animation: fadeInUp 1s ease-out;
+    }
+    .story-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      font-weight: 500;
+      color: #581c3a;
+      text-align: justify;
+      white-space: pre-wrap;
+    }
+    .story-text p {
+      margin-bottom: 1.25rem;
+    }
+
+    /* Galeri foto animasi */
+    .gallery-title {
+      text-align: center;
+      margin: 50px 0 20px;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #d84e85;
+    }
+    .gallery-title i {
+      animation: gentleSway 2s infinite alternate;
+      display: inline-block;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+    .photo-card {
+      background: #fff9fc;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 16px 28px -8px rgba(210, 80, 130, 0.3);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+      transform: scale(1);
+      border: 2px solid rgba(255, 174, 200, 0.6);
+      animation: fadeInUp 0.8s ease backwards;
+    }
+    .photo-card:nth-child(odd) { animation-delay: 0.1s; }
+    .photo-card:nth-child(even) { animation-delay: 0.2s; }
+    .photo-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 28px 40px -12px #ff99bb;
+      border-color: #ff80a5;
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+    .photo-caption {
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      background: #fff0f5;
+      color: #b33b6b;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* audio & footer */
+    .audio-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 220, 235, 0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      z-index: 1000;
+      border: 1px solid #ffb7cf;
+    }
+    .audio-player button {
+      background: #ff7aa2;
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .audio-player button:hover {
+      background: #e64378;
+      transform: scale(1.05);
+    }
+    .audio-player span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #8f3c60;
+    }
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.9rem;
+      color: #cc7799;
+      padding: 20px;
+    }
+    @media (max-width: 680px) {
+      .hero h1 { font-size: 2rem; }
+      .story-text { font-size: 0.95rem; }
+      .container { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animasi Love & Bunga (dibuat via JS) -->
+<div id="loveFlowerContainer"></div>
+
+<div class="container">
+  <div class="hero">
+    <h1><i class="fas fa-heartbeat"></i> Sepulang Kerja <i class="fas fa-heart"></i></h1>
+    <p>♡ pulanglah kepada dirimu sendiri ♡</p>
+  </div>
+
+  <div class="story-card">
+    <div class="story-text">
+      <p>Sepulang kerja, ketika matahari mulai perlahan tenggelam di ufuk barat, meninggalkan semburat jingga dan ungu yang memeluk cakrawala, aku melangkahkan kaki keluar dari pintu gerbang kantor yang megah namun terasa begitu dingin dan formal. Sepulang kerja, rasanya seperti terlahir kembali dari ruang-ruang sempit berkaca yang penuh dengan tumpukan berkas, layar komputer yang menyala tanpa henti, serta deru suara AC yang menggantikan desiran angin alami. Sepulang kerja, tubuh yang sedari pagi dibalut kemeja rapi dan dasi ketat mulai bisa bernapas lega; jemari yang seharian menari di atas keyboard perlahan kendur, melepaskan diri dari rutinitas angka dan kata-kata formal yang membelenggu.</p>
+      <p>Setiap langkah keluar dari lobi kantor adalah sebuah ritual pelepasan. Sepulang kerja, telinga yang sedari tadi disuguhi bunyi telepon berdering, notifikasi email yang bertubi-tubi, dan celotehan rekan sejawat tentang target serta deadline, kini mulai mendengar suara lain: suara klakson kendaraan yang saling bersahutan, suara pedagang kaki lima yang menawarkan gorengan dan kopi hangat, suara anak-anak kecil yang bermain kejar-kejaran di trotoar. Sepulang kerja, kurasakan beban di pundak seperti terangkat sedikit demi sedikit, meski tak sepenuhnya hilang, karena pikiran tentang pekerjaan esok hari masih sesekali menyelinap.</p>
+      <p>Di tengah kepadatan jalan raya yang macet, aku memilih untuk berjalan kaki sejenak menyusuri trotoar yang retak-retak. Sepulang kerja, aku melihat wajah-wajah lain dengan ekspresi yang sama: lelah, namun lega. Ada yang masih sibuk mengetik di ponsel sambil berjalan, ada yang asyik mendengarkan musik dengan headset, ada yang termenung di halte bus dengan tatapan kosong. Sepulang kerja, kita semua seperti aktor yang baru saja turun panggung, melepas kostum peran sebagai karyawan yang disiplin, dan perlahan kembali menjadi diri sendiri—ayah yang dirindukan anaknya, istri yang harus mengurus makan malam, atau sekadar manusia sunyi yang butuh waktu sendiri.</p>
+      <p>Angin sore menyapa lembut, membawa aroma tanah basah dan asap knalpot yang bercampur jadi satu. Sepulang kerja, perut mulai keroncongan mengingatkan bahwa sarapan tadi hanya secangkir kopi hitam dan sepotong roti yang dikunyah terburu-buru. Mataku melirik ke arah gerobak bakso langganan di ujung jalan; si abang sudah menyiapkan kursi-kursi plastik untuk para pekerja lelah seperti diriku. Sepulang kerja, semangkuk bakso panas dengan tambahan sambal dan pangsit goreng terasa lebih nikmat dari hidangan mahal di restoran berdinding kaca.</p>
+      <p>Lalu aku lanjutkan perjalanan menuju stasiun kereta, tempat ribuan jiwa dengan nasib serupa berkumpul. Sepulang kerja, stasiun menjadi semacam ruang transisi antara dunia produktivitas dan dunia privat. Ada yang duduk lesu di bangku panjang, ada yang berdiri dengan kepala menunduk memegang gawai, ada pula yang tertidur pulas dengan tas masih erat dalam dekapan. Suara pengumuman petugas, denting kartu tap in-tap out, serta derap langkah kaki yang serempak menuruni eskalator menciptakan simfoni khas urban. Sepulang kerja, perasaan menjadi kecil dan anonim di tengah lautan manusia justru terasa menghibur. Tidak ada yang perlu dinilai, tidak ada target yang perlu dikejar.</p>
+      <p>Kereta akhirnya tiba. Pintu otomatis terbuka, dan kami semua masuk bagaikan puzzle yang saling mengisi ruang yang sempit. Sepulang kerja, dalam gerbong yang penuh sesak, aku belajar untuk tidak mengeluh. Karena setiap orang di sini sedang berjuang dengan caranya sendiri—ada yang masih memegang laptop siap bekerja kembali di rumah, ada yang menelepon keluarga mengatakan akan segera tiba, ada pula yang hanya terdiam menatap jendela dengan pikiran melayang jauh. Sepulang kerja, rasa sesak ini bukan lagi tentang banyaknya manusia, melainkan tentang bagaimana kita saling berbagi ruang dan waktu untuk sekadar bertahan hingga sampai ke tujuan masing-masing.</p>
+      <p>Saat kereta mulai melaju, aku melihat ke luar jendela. Gedung-gedung tinggi perlahan berganti dengan pemukiman padat penduduk. Lampu-lampu mulai menyala satu per satu, menghiasi malam yang akan datang. Sepulang kerja, warna langit berubah dari jingga menjadi ungu, lalu perlahan gelap. Dan dalam kegelapan itu, lampu-lampu rumah kecil di pinggir rel kereta menjadi pemandangan paling hangat. Ada satu lampu yang khusus menyambutku nanti, setelah perjalanan panjang yang melelahkan.</p>
+      <p>Setelah turun dari kereta, aku masih harus berjalan kaki sekitar sepuluh menit melewati gang-gang sempit yang familiar. Sepulang kerja, langkahku otomatis berubah lebih ringan meski kaki ini sebenarnya sudah pegal. Karena di ujung gang itu, rumah kecilku berdiri dengan pintu setengah terbuka, menunggu. Aroma masakan ibu untuk anak-anak, atau mungkin hanya aroma teh hangat dan nasi putih yang masih mengepul. Sepulang kerja, adalah momen ketika aku meletakkan semua topeng, melepas sepatu, dan menghembuskan napas terpanjang dalam sehari.</p>
+      <p>Begitulah sepulang kerja. Bukan sekadar soal pulang ke rumah secara fisik, tapi tentang perjalanan emosi yang panjang dari seorang pekerja menjadi manusia, dari sebuah mesin produktivitas kembali menjadi makhluk yang merasakan, yang lelah, yang rindu, dan yang butuh beristirahat. Sepulang kerja, adalah pencapaian paling sederhana namun paling berarti, karena di tengah dunia yang terus memacu kita tanpa henti, kita masih berhasil menyelesaikan satu putaran kehidupan lagi, lalu pulang untuk mengisi energi, sebelum esok pagi semuanya dimulai dari awal.</p>
+      <p>Dan ketika akhirnya tubuh ini merebahkan diri di atas kasur, dengan pakaian santai dan rambut tak lagi tertata rapi, aku tersenyum kecil. Sepulang kerja bukanlah akhir dari segalanya, tapi adalah hadiah kecil yang kita berikan untuk diri kita sendiri—sebuah izin untuk berhenti sejenak, untuk merasakan dinginnya angin malam di balkon, untuk mendengar detak jantung sendiri tanpa terganggu oleh bunyi pemberitahuan pekerjaan. Sepulang kerja, dalam hening dan lelah yang teramat dalam, kita menemukan kembali bahwa kita masih hidup, masih bernapas, dan masih punya alasan untuk bertahan hingga esok hari.</p>
+      <p>Maka, bagi siapa pun yang sedang atau baru saja sepulang kerja, izinkan aku mengucapkan: selamat beristirahat. Jalan masih panjang, tapi untuk malam ini, cukup sudah. Sepulang kerja adalah saatnya kamu pulang kepada dirimu sendiri.</p>
+    </div>
+  </div>
+
+  <div class="gallery-title">
+    <i class="fas fa-camera-retro"></i> kenangan yang pulang bersama <i class="fas fa-heart"></i>
+  </div>
+
+  <div class="photo-grid" id="photoGallery"></div>
+  
+  <footer>
+    <i class="fas fa-moon"></i> untuk setiap napas lelah yang pulang | dengan cinta dan rindu <i class="fas fa-rainbow"></i>
+  </footer>
+</div>
+
+<div class="audio-player">
+  <button id="musicToggle"><i class="fas fa-play"></i></button>
+  <span>🎵 Lembut Hati</span>
+</div>
+
+<script>
+  // ---------- DAFTAR FOTO dari link yang diberikan (22 foto) ----------
+  const imageUrls = [
+    "https://i.ibb.co.com/GvfrGL9g/260a8c4bdc5dabd8fa7d8d87253322d0-0.jpg",
+    "https://i.ibb.co.com/ZzhXVw7t/IMG-20260506-WA0033.jpg",
+    "https://i.ibb.co.com/1Gx5gGq7/IMG-20260506-WA0032.jpg",
+    "https://i.ibb.co.com/chTVLsXK/IMG-20260504-WA0043.jpg",
+    "https://i.ibb.co.com/bgnKQxXZ/IMG-20260504-WA0042.jpg",
+    "https://i.ibb.co.com/ds6dNkDf/IMG-20260504-WA0038.jpg",
+    "https://i.ibb.co.com/Fb46b7ZG/IMG-20260504-WA0044.jpg",
+    "https://i.ibb.co.com/xtqZ7JLg/IMG-20260430-WA0025.jpg",
+    "https://i.ibb.co.com/jvRkfcb8/IMG-20260427-WA0001.jpg",
+    "https://i.ibb.co.com/WvkrZ8VK/IMG-20260427-WA0000.jpg",
+    "https://i.ibb.co.com/gp0XgYV/IMG-20260424-WA0018.jpg",
+    "https://i.ibb.co.com/wFr53VTd/IMG-20260424-WA0017.jpg",
+    "https://i.ibb.co.com/MzMBTc0/IMG-20260414-WA0018.jpg",
+    "https://i.ibb.co.com/xtB74fD6/IMG-20260414-WA0015.jpg",
+    "https://i.ibb.co.com/TBdDYgw9/IMG-20260414-WA0027.jpg",
+    "https://i.ibb.co.com/vxWYDSBg/IMG-20260414-WA0017.jpg",
+    "https://i.ibb.co.com/F49HsDRL/IMG-20260414-WA0032.jpg",
+    "https://i.ibb.co.com/C5nxC6nX/IMG-20260414-WA0016.jpg",
+    "https://i.ibb.co.com/4ggLpwV5/IMG-20260414-WA0020.jpg",
+    "https://i.ibb.co.com/2YH3XRsV/IMG-20260414-WA0025.jpg",
+    "https://i.ibb.co.com/DDKPzcxD/IMG-20260414-WA0026.jpg",
+    "https://i.ibb.co.com/DP33DwfP/IMG-20260414-WA0028.jpg"
+  ];
+
+  // generate gallery dengan animasi
+  const galleryDiv = document.getElementById('photoGallery');
+  function buildGallery() {
+    imageUrls.forEach((url, idx) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = `kenangan indah ${idx+1}`;
+      img.loading = 'lazy';
+      const caption = document.createElement('div');
+      caption.className = 'photo-caption';
+      caption.innerHTML = `<i class="fas fa-heart" style="color:#ff6699;"></i> memori yang hangat <i class="fas fa-heart" style="color:#ff6699;"></i>`;
+      card.appendChild(img);
+      card.appendChild(caption);
+      galleryDiv.appendChild(card);
+    });
+  }
+  buildGallery();
+
+  // ---------- Animasi LOVE & BUNGA (floating) ----------
+  function createFloatingElements() {
+    const container = document.getElementById('loveFlowerContainer');
+    if(!container) return;
+    const loveIcons = ['❤️', '💖', '💗', '🌸', '🌷', '🌺', '🌸', '💕', '💓', '🌼'];
+    // buat 55 elemen floating random
+    for(let i = 0; i < 48; i++) {
+      const el = document.createElement('div');
+      const isLove = Math.random() > 0.4; // love lebih banyak
+      if(isLove) {
+        el.innerHTML = loveIcons[Math.floor(Math.random() * 5)]; // love icon
+        el.classList.add('floating-love');
+      } else {
+        el.innerHTML = ['🌸','🌼','🌻','🌺','🌸','🌷'][Math.floor(Math.random()*6)];
+        el.classList.add('floating-flower');
+      }
+      const size = Math.random() * 28 + 18; // 18px ~ 46px
+      el.style.fontSize = size + 'px';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDuration = Math.random() * 9 + 5 + 's'; // 5-14s
+      el.style.animationDelay = Math.random() * 15 + 's';
+      el.style.opacity = Math.random() * 0.7 + 0.3;
+      container.appendChild(el);
+    }
+  }
+  createFloatingElements();
+
+  // background music sederhana dengan Web Audio (pengganti audio opsional, karena browser perlu interaksi)
+  // Gunakan opsi audio context atau hanya dummy? Buat musik latar via nada alami?
+  // Agar lebih romantis, saya akan membuat synthesizer sederhana? Tapi lebih user friendly: embed youtube? Tidak perlu, akan saya gunakan oscillator yang halus?
+  // Karena kebanyakan browser mencegah autoplay, kita buat tombol untuk memutar nada lembut.
+  // Alternatif: gunakan AudioContext untuk chord sederhana yang lembut.
+  let audioCtx = null;
+  let isPlaying = false;
+  let gainNode = null;
+  let osc1 = null, osc2 = null;
+  const musicBtn = document.getElementById('musicToggle');
+  
+  function initAudio() {
+    if(audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0.25;
+    gainNode.connect(audioCtx.destination);
+  }
+  
+  function playRomanticSound() {
+    if(!audioCtx) initAudio();
+    if(audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if(isPlaying) {
+      // stop
+      if(osc1) {
+        osc1.stop();
+        osc2.stop();
+      }
+      isPlaying = false;
+      musicBtn.innerHTML = '<i class="fas fa-play"></i>';
+      return;
+    }
+    // create gentle pad
+    osc1 = audioCtx.createOscillator();
+    osc2 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    const gain2 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc2.type = 'triangle';
+    osc1.frequency.value = 440; // A4
+    osc2.frequency.value = 554.37; // C#5
+    gain1.gain.value = 0.2;
+    gain2.gain.value = 0.15;
+    osc1.connect(gain1);
+    osc2.connect(gain2);
+    gain1.connect(gainNode);
+    gain2.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    osc1.start();
+    osc2.start();
+    // LFO slow vibrato
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    lfo.frequency.value = 2.5;
+    lfoGain.gain.value = 6;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+    lfo.start();
+    
+    const lfo2 = audioCtx.createOscillator();
+    const lfoGain2 = audioCtx.createGain();
+    lfo2.frequency.value = 2.2;
+    lfoGain2.gain.value = 5;
+    lfo2.connect(lfoGain2);
+    lfoGain2.connect(osc2.frequency);
+    lfo2.start();
+    
+    // fadeout after 10 seconds? tapi loop manual: kita biarkan hingga tombol stop.
+    // Simpan referensi agar stop nanti
+    window.romanticOsc = {osc1, osc2, lfo, lfo2};
+    
+    isPlaying = true;
+    musicBtn.innerHTML = '<i class="fas fa-stop"></i>';
+  }
+  
+  musicBtn.addEventListener('click', () => {
+    if(!audioCtx) {
+      initAudio();
+    }
+    if(audioCtx && !isPlaying) {
+      playRomanticSound();
+    } else if(isPlaying) {
+      if(window.romanticOsc) {
+        window.romanticOsc.osc1.stop();
+        window.romanticOsc.osc2.stop();
+        window.romanticOsc.lfo.stop();
+        window.romanticOsc.lfo2.stop();
+      }
+      isPlaying = false;
+      musicBtn.innerHTML =        <h1 id="teks1" class="scaleUp itim">Buat Ayaangkuu! 😍<br><br> >></h1>
+       <h1 id="teks2" class="sembunyi">Ikan Hiu Bawa Koper..</h1>
+       <p id="teks3" class="scaleIn transition sembunyi">Aku ada pantun buat kamu...<br><br><span class="text-xl">👉👈</span></p>
+       <!--<p class="slide-up"><i>Scroll ke bawah yaa! 🫶</i></p>
+       -->
+       <div id="sentuh" class="menu">
+        <a class='tombol' onclick="tes()">
+          <svg id="svgheart" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='translate(2.550170, 3.550158)'><path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path><path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path></g></svg>
+        </a>
+        <svg class='line' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='translate(5.000000, 8.500000)'><path d='M14,0 C14,0 9.856,7 7,7 C4.145,7 0,0 0,0' ></path></g></svg>
+        <!--<span>Klik untuk Lanjut!</span>-->
+       </div>
+  </section>
+  
+  <section>
+      <div class="wp"><img src="../2.jfif"/></div>
+      <div class="stiker" style="margin-top:0;transform:scale(0)" id="stikersec2">
+        <img src="https://feeldreams.github.io/peach6.gif" id="inistiker3"/>
+        <img class="sembunyi" src="https://feeldreams.github.io/peach1.gif" id="inistiker4"/>
+      </div>
+      
+      <h1 class="scaleUp itim med">Aku Cuma Mau Bilang..</h1>
+      <div id="scroll-container" class="blocktext txt transition scale0">
+        <p id="textsec2" class="anm itim text-lg">tetaplah menjadi semangatku,<br>jangan menjauh, jangan pergi<br>dan jangan berpindah<br>ke lain hati yaa!
+        <br><br><b>AKU <b class="putih merah">SAYANG</b> KAMU<br>SELALU 🥰😍🤍✨</b></p>
+      </div>
+  </section>
+  
+  <!--<div id="initom" class="menu">
+  <a class='tombol' onclick="tes()">
+    <svg class='line' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='translate(2.550170, 3.550158)'><path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path><path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path></g></svg>
+  </a>
+  </div>
+  <script>initom.style="opacity:0;bottom:0;transition:none";</script>
+  -->
+
+<script>
+pesanwhatsapp = "";
+  
+const body = document.querySelector("body"); const swalst = Swal.mixin({timer: 2777, allowOutsideClick: false, showConfirmButton: false, timerProgressBar: true, imageHeight: 90,}); audio = new Audio('' + linkmp3.src); 
+
+/* Hati Berjatuhan */
+function berjatuhan() {
+  const heart = document.createElement("div");
+  heart.innerHTML = "<svg class='line spin' style='opacity:.4;' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='translate(2.550170, 3.550158)'><path d='M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z'></path><path d='M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842'></path></g></svg>";
+  heart.className = "heart-icon";
+  heart.style.left = (Math.random() * 95) + "vw";
+  heart.style.animationDuration = (Math.random() * 3) + 2 + "s";
+  document.body.appendChild(heart);
+}
+
+setInterval(function() {
+  var heartArr = document.querySelectorAll(".heart-icon");
+  if (heartArr.length > 100) {
+    heartArr[0].remove();
+  }
+}, 100);
+//setInterval(berjatuhan, 200);
+/* Akhir Hati Berjatuhan */
+
+/*teksjudulakhir = judulakhir.innerHTML; judulakhir.innerHTML="";
+tekskalimatakhir = kalimatakhir.innerHTML; kalimatakhir.innerHTML="";
+tekspalingakhir = palingakhir.innerHTML; palingakhir.innerHTML="";
+*/
+  initextsec2 = textsec2.innerHTML;textsec2.innerHTML="";
+  function mulaitextseco(){
+  	stikersec2.style="margin-top:-70px;margin-bottom:0;transform:scale(.8);transition:all .7s ease";
+  	scrollContainer.style="transform: scale(1)";
+  	new TypeIt("#textsec2", {
+      strings: ["" + initextsec2], startDelay: 200, speed: 30, /* deff 55 */ cursor: false,
+      afterComplete: function(){
+      	textsec2.innerHTML = initextsec2;
+          setInterval(berjatuhan,200);
+          clearInterval(scrollInterval);
+          
+          stikersec2.style="margin-top:-70px;margin-bottom:0;transform:scale(0);transition:all .7s ease";
+          setTimeout(function() {
+              stikersec2.style = "margin-top:-70px;margin-bottom:0;transform:scale(.8);transition:all .7s ease";
+              inistiker3.src = inistiker4.src;
+          }, 300);
+      },}).go();
+   }
+   
+fungsi=0;fungsiklik=0;skrg=1;iniaja=0;
+function tes(){
+  sentuh.style="margin-top:100px;transform:scale(2)";
+  setTimeout(function() {
+        if(fungsi==0){
+           //initom.style="opacity:0;bottom:0;";
+           window.scrollBy({top: tinggi,behavior: 'smooth'});
+           fungsi = 1;
+           skrg++;
+           skrg++;
+           //if(skrg==2){setTimeout(smn,1200);}
+           if(skrg==3){fungsi=0;setTimeout(mulaitextseco,1700);setTimeout(function() {stikersec2.style="transform:scale(1);transition:all .7s ease";}, 600);}
+           if(skrg==4){setTimeout(katateksnimasi,700);}
+           if(skrg==5){}
+           //if(skrg>=6){initom.style="opacity:0;bottom:0;";}
+        }
+  }, 100);
+}
+  function smn(){fungsi=0;initom.style="";}
+
+  function muncultombol(){fungtom=1;Tombol.style="opacity:1;transform:scale(1)";}
+  function muncultombol2(){Tombol2.style="opacity:1;transform:scale(1)";}
+  
+function aksiakhir() {
+  if(fungsiklik==0){
+    fungsiklik=1;
+    setTimeout(katajudul,100)
+  }
+}
+
+function katajudul(){
+  	new TypeIt("#judulakhir", {
+      strings: ["" + teksjudulakhir], startDelay: 50, speed: 50, cursor: true,
+      afterComplete: function(){
+      	judulakhir.innerHTML = teksjudulakhir;
+          setTimeout(katakata,400);
+      },}).go();
+}
+function katakata(){
+	  new TypeIt("#kalimatakhir", {
+      strings: ["" + tekskalimatakhir], startDelay: 50, speed: 48, cursor: true,
+      afterComplete: function(){
+      	kalimatakhir.innerHTML = tekskalimatakhir;
+          //judulakhir.style="opacity:0;transform:scale(0);";
+          setTimeout(teksmuncul,20);
+          setInterval(berjatuhan,200);
+          setTimeout(kataakhir,700);
+      },}).go();
+}
+function teksmuncul(){
+  //teksjudulakhir2 = "I Love You âœ¨";
+	//judulakhir.innerHTML=teksjudulakhir2;
+	//judulakhir.style="font-family:var(--caveat);font-size:27px";
+	//setTimeout(jjteksnim,300);
+	stikerakhir.style="opacity:0;transform:scale(0)";
+	setTimeout(gantifotoakhir,400);
+}
+function jjteksnim(){judulakhir.style.animation="rto .8s infinite alternate";}
+function gantifotoakhir(){stikerakhir.src=stikerakhir2.src;stikerakhir.style="";}
+function kataakhir(){
+	  new TypeIt("#palingakhir", {
+      strings: ["" + tekspalingakhir], startDelay: 50, speed: 50, cursor: true,
+      afterComplete: function(){
+      	palingakhir.innerHTML = tekspalingakhir;
+          setTimeout(muncultombol3,500);
+      },}).go();
+}
+function muncultombol3(){fungtom2=1;TombolWA.style="opacity:1;transform:scale(1)";}
+function menuju(){if(fungtom2==1){window.location = "https://api.whatsapp.com/send?phone=&text=" + pesanwhatsapp;}}
+
+tinggi = inisection.offsetHeight;
+function tentukantinggi(){tinggi = inisection.offsetHeight;}
+setInterval(tentukantinggi,200);
+console.log(tinggi);
+
+fungsiAud=0;function playaud(){if(fungsiAud==0){fungsiAud=1;audio.play();}}
+function keatas(){window.scrollTo(0, 0);}
+
+window.addEventListener("load", (event) => {
+//function mulaiyuk(){
+    window.scrollTo(0, 0);
+    setTimeout(keatas,500);
+    
+    var overlay = document.querySelector(".loading-message");
+    overlay.style.display = "none";
+    var tomlv = document.querySelector(".blocklove");
+    tomlv.style.display = "flex";
+    
+})
+//}
+//setTimeout(mulaiyuk,1400);
+first_stiker.style="transform: scale(0)";
+sentuh.style="transform: scale(0)";
+function showSentuh(){sentuh.style="transform: scale(1);";}
+vgantiTeks1 = 0;
+function gantiTeks1(){
+    if(vgantiTeks1 == 0){gantiFoto1();teks1.style="transform: scale(.3);transition:all .75s ease";teks3.style="transform: scale(0);";vgantiTeks1++;setTimeout(gantiTeks1,300);}
+    else {vgantiTeks1 = teks2.innerHTML;teks1.innerHTML = "";teks3.style="display:none";teks1.style="transform: scale(.9);transition:all .75s ease";gantiTeks1nimasi();}
+}
+function gantiFoto1(){
+    first_stiker.style="transform: scale(0);";
+    setTimeout(function() {
+        first_stiker.style.transform = "scale(1)";
+        inistiker1.src = inistiker2.src;
+    }, 300);
+}
+function gantiTeks1nimasi(){
+  	new TypeIt("#teks1", {
+      strings: ["" + vgantiTeks1], startDelay: 10, speed: 30, cursor: true,
+      afterComplete: function(){
+          teks1.innerHTML = vgantiTeks1;
+          showSentuh();
+      },}).go();
+   }
+
+var sudahKlik = false;
+//document.getElementById('loveIn').innerHTML = '<style>.lovein svg{animation:none;stroke:#ff0000;stroke-width:1.3;fill:none;width:35px;height:35px}</style><label class="lovein"><svg class="line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g transform="translate(2.550170, 3.550158)"><path d="M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z"></path><path d="M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842"></path></g></svg></label><p id="ket">Sentuh LOVEnya!</p>';
+
+document.getElementById("loveIn").onclick = function() {
+    if (sudahKlik) {
+    playaud();
+    var overlay = document.querySelector(".overlay");
+    overlay.style.display = "none";
+    //initom.style="";
+    first_stiker.style="transform: scale(1)";
+    /*setTimeout(function() {
+        teks3.style.transform = "scale(1)";
+    }, 300);
+    */
+
+    setTimeout(showSentuh, 400);
+
+    ScrollReveal({ reset: true });
+    ScrollReveal().reveal(".show-once", { reset: false});
+    ScrollReveal().reveal(".txt", {duration: 500,origin: "top",distance: "50px"});
+    ScrollReveal().reveal(".title", {delay: 20, duration: 1500,origin: "top",distance: "50px", easing: "cubic-bezier(0.5, 0, 0, 1)", rotate: { x: 20, z: -10 }});
+    ScrollReveal().reveal(".fade-in", {delay: 200, duration: 2400,move: 0});
+    ScrollReveal().reveal(".scaleUp", {delay: 100, duration: 1500, scale: .5, move: 0});
+    ScrollReveal().reveal(".flip", {delay: 200, duration: 2000, rotate: { x: 20, z: 20}});
+    ScrollReveal().reveal(".slide-right", {duration: 1000,origin: "left",distance: "300px",easing: "ease-in-out"});
+    ScrollReveal().reveal(".slide-up", {duration: 1000, origin: "bottom", distance: "100px", easing: "cubic-bezier(.37,.01,.74,1)", opacity: 0, scale: 0.5});
+    
+    document.addEventListener('scroll', function(e) {
+        let documentHeight = document.body.scrollHeight;
+        let currentScroll = window.scrollY + window.innerHeight;
+        let modifier = 200; 
+        if(currentScroll + modifier > documentHeight) {
+            console.log('Sudah sampai bawah!');
+            //initom.style="opacity:0;bottom:0";
+            //setTimeout(aksiakhir,10);
+        } else {
+            //initom.style="";
+        }
+    })
+} else {
+    sudahKlik = true; // Tandai bahwa tombol sudah diklik
+    document.getElementById('loveIn').innerHTML = '<style>.lovein svg{animation:none;stroke:#ff0000;stroke-width:1.3;fill:none;width:35px;height:35px}</style><label class="lovein"><svg class="line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g transform="translate(2.550170, 3.550158)"><path d="M0.371729633,8.89614246 C-0.701270367,5.54614246 0.553729633,1.38114246 4.07072963,0.249142462 C5.92072963,-0.347857538 8.20372963,0.150142462 9.50072963,1.93914246 C10.7237296,0.0841424625 13.0727296,-0.343857538 14.9207296,0.249142462 C18.4367296,1.38114246 19.6987296,5.54614246 18.6267296,8.89614246 C16.9567296,14.2061425 11.1297296,16.9721425 9.50072963,16.9721425 C7.87272963,16.9721425 2.09772963,14.2681425 0.371729633,8.89614246 Z"></path><path d="M13.23843,4.013842 C14.44543,4.137842 15.20043,5.094842 15.15543,6.435842"></path></g></svg></label><p id="ket">Sentuh LOVEnya!</p>';
+}
+}
+
+  const scrollContainer = document.getElementById("scroll-container");
+  const textContainer = document.getElementById("textsec2");
+
+function autoScroll() {
+    scrollContainer.scrollTop += 10;
+}
+
+const scrollInterval = setInterval(autoScroll, 50); 
+</script>
+</body>
+</html>
